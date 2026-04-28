@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar'
 import Dashboard from './components/Dashboard'
 import MyCourses from './components/MyCourses'
 import LearningPaths from './components/LearningPaths'
+import Achievements from './components/Achievement'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
             <Route path='/' element={<Dashboard />} />
             <Route path='/my-courses' element={<MyCourses />} />
             <Route path='/learning-paths' element={<LearningPaths />} />
+            <Route path='/achievement' element={<Achievements />} />
           </Routes>
         </main>
       </div>

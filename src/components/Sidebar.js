@@ -21,7 +21,7 @@ const Sidebar = () => {
         <Link to='/' style={linkStyle('/')}>Dashboard</Link>
         <Link to='/my-courses' style={linkStyle('/my-courses')}>My Courses</Link>
         <Link to='#' style={linkStyle('/instructors')}>Instructors</Link>
-        <Link to='#' style={linkStyle('/achievement')}>Achievement</Link>
+        <Link to='/achievement' style={linkStyle('/achievement')}>Achievement</Link>
         <Link to='/learning-paths' style={linkStyle('/learning-paths')}>Learning Paths</Link>
       </nav>
 
