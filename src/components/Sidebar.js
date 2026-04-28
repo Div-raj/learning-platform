@@ -22,7 +22,7 @@ const Sidebar = () => {
         <Link to='/my-courses' style={linkStyle('/my-courses')}>My Courses</Link>
         <Link to='#' style={linkStyle('/instructors')}>Instructors</Link>
         <Link to='#' style={linkStyle('/achievement')}>Achievement</Link>
-        <Link to='#' style={linkStyle('/learning-paths')}>Learning Paths</Link>
+        <Link to='/learning-paths' style={linkStyle('/learning-paths')}>Learning Paths</Link>
       </nav>
 
       <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: '10px', padding: '12px', borderTop: '1px solid #eee' }}>

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import Dashboard from './components/Dashboard'
 import MyCourses from './components/MyCourses'
+import LearningPaths from './components/LearningPaths'
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
           <Routes>
             <Route path='/' element={<Dashboard />} />
             <Route path='/my-courses' element={<MyCourses />} />
+            <Route path='/learning-paths' element={<LearningPaths />} />
           </Routes>
         </main>
       </div>
