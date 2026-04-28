@@ -1,5 +1,16 @@
+import { useState, useEffect } from "react"
 
 function Dashboard() {
+
+    const [courses, setCourses] = useState([])
+
+    useEffect(() => {
+    fetch('http://localhost:8000/courses')
+        .then(res => res.json())
+        .then(data => setCourses(data))
+    }, [])
+
+
     return (
         <div>
 
@@ -57,38 +68,19 @@ function Dashboard() {
             </div>
 
             <div>
-                <h2 style={{ marginBottom:'15px'}}>Recommended for you</h2>
+                <h2 style={{ marginBottom: '15px' }}>Recommended for you</h2>
 
-                <div style={{ display:'flex',gap:'16px'}}>
-
-                    <div style={{ border:'1px solid #eee', borderRadius:'10px',overflow:'hidden', flex:1}}>
-                    <div style={{ background:'#e1f5ee',height:'80px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'30px'}}> 🤯🧠</div>
-                        <div style={{ padding:'12px'}}>
-                        <p style={{ fontWeight:'500',marginBottom:'6px'}}>Neural Networks from Scratch</p>
-                        <p style={{fontSize:'12px', color:'#888'}}>Dr. Priya Nair -  28h - ⭐⭐⭐⭐⭐</p>
-                        <p style={{fontSize:'11px',background:'#e1f5ee',color:'#085041',padding:'3px 8px', borderRadius:'20px',display:'inline-block',marginTop:'8px'}}> 94% match</p>
+                <div style={{ display: 'flex', gap: '16px' }}>
+                    {courses.slice(0, 3).map(course => (
+                    <div key={course.id} style={{ border: '1px solid #eee', borderRadius: '10px', overflow: 'hidden', flex: 1 }}>
+                        <div style={{ background: '#E1F5EE', height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px' }}>🧠</div>
+                        <div style={{ padding: '12px' }}>
+                        <p style={{ fontWeight: '500', marginBottom: '6px' }}>{course.title}</p>
+                        <p style={{ fontSize: '12px', color: '#888' }}>{course.instructor} · {course.hours}h</p>
+                        <p style={{ fontSize: '11px', background: '#E1F5EE', color: '#085041', padding: '3px 8px', borderRadius: '20px', display: 'inline-block', marginTop: '8px' }}>{course.match}% match</p>
                         </div>
                     </div>
-
-                    <div style={{ border:'1px solid #eee', borderRadius:'10px',overflow:'hidden', flex:1}}>
-                    <div style={{ background:'#eeedfe',height:'80px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'30px'}}>🚀🚀</div>
-                        <div style={{ padding:'12px'}}>
-                        <p style={{ fontWeight:'500',marginBottom:'6px'}}>MLops and model Deployment</p>
-                        <p style={{fontSize:'12px', color:'#888'}}>Dr. Siddharth -  22h - ⭐⭐⭐⭐⭐</p>
-                        <p style={{fontSize:'11px',background:'#eeedfe',color:'#3c3489',padding:'3px 8px', borderRadius:'20px',display:'inline-block',marginTop:'8px'}}>89% match</p>
-                        </div>
-                    </div>
-
-                    <div style={{ border:'1px solid #eee', borderRadius:'10px',overflow:'hidden', flex:1}}>
-                    <div style={{ background:'#faeeda',height:'80px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'30px'}}>🐍🐍</div>
-                        <div style={{ padding:'12px'}}>
-                        <p style={{ fontWeight:'500',marginBottom:'6px'}}>Advance python for data science</p>
-                        <p style={{fontSize:'12px', color:'#888'}}>Dr. Meera -  18h - ⭐⭐⭐⭐⭐</p>
-                        <p style={{fontSize:'11px',background:'#faeeda',color:'#633806',padding:'3px 8px', borderRadius:'20px',display:'inline-block',marginTop:'8px'}}>85% match</p>
-                        </div>
-                    </div>
-
-                    
+                    ))}
                 </div>
             </div>
 
