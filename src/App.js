@@ -4,6 +4,7 @@ import Dashboard from './components/Dashboard'
 import MyCourses from './components/MyCourses'
 import LearningPaths from './components/LearningPaths'
 import Achievements from './components/Achievement'
+import Instructors from './components/Instructors'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
             <Route path='/my-courses' element={<MyCourses />} />
             <Route path='/learning-paths' element={<LearningPaths />} />
             <Route path='/achievement' element={<Achievements />} />
+            <Route path ='/instructors' element={<Instructors/>}/>
           </Routes>
         </main>
       </div>
